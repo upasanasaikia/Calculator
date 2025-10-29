@@ -1,96 +1,99 @@
-import { Delete } from "lucide-react";
+import React from "react";
+import { Delete, Divide } from "lucide-react";
 import { useState } from "react";
 
 const Calculator = () => {
-  const [input, setInput] =useState("");
+  const [input, setInput] = useState("");
 
-  const handleClick = () => {
+  //Function to handle button click
+  const handleClick = (value) => {
     setInput((prev) => prev + value);
   };
 
-  const handleClear = () => {
+  //Clear the input
+  const clearInput = () => {
     setInput("");
   };
 
-  const handleDelete = () => {
-    setInput((prev) => prev.slice(0,-1));
+  //Delete the last character
+  const deleteLast = () => {
+    setInput((prev) => prev.slice(0, -1));
   };
 
-  const handleEqual = () => {
+  //Calculate result
+  const calculate = () => {
     try {
-      const result = eval(input.replace("%", "/100"));
-      setInput()
+      if (input.trim() === "") return;
+      const result = Function(`"use strict"; return(${input})`)();
+      setInput(result.toString());
+    } catch (error) {
+      setInput("ERROR");
+      console.log(error.message);
     }
-  }
+  };
+
   return (
     <>
       <div className="flex flex-col items-center  ">
-        <h1 className="text-black text-center font-bold text-4xl p-5">
-          CALCULATOR
-        </h1>
         <div className=" bg-black rounded-4xl flex flex-col w-fit text-center align-middle p-4 text-4xl ">
           <h1 className="text-neutral-800 bg-amber-50 rounded-4xl p-6 h-30">
-            {" "}
+            {input || "0"}
           </h1>
           <div className="grid grid-cols-4 mt-4 gap-4 font-bold">
-            <button className="bg-amber-300 rounded-full p-4 hover:bg-cyan-700 ">
+            {/*Button*/}
+
+            <button
+              onClick={clearInput}
+              className="bg-amber-300 rounded-full p-4 hover:bg-cyan-700 "
+            >
               AC
             </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              ()
+            <button
+              onClick={() => handleClick("(")}
+              className="bg-gray-600 rounded-full p-4 hover:bg-amber-500"
+            >
+              (
             </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              %
+            <button
+              onClick={() => handleClick(")")}
+              className="bg-gray-600 rounded-full p-4 hover:bg-amber-500"
+            >
+              )
             </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              /
+            <button
+              onClick={() => handleClick("/")}
+              className="bg-gray-600 rounded-full p-4 hover:bg-amber-500"
+            >
+              <Divide />
             </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              7
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              8
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              9
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              *
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              4
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              5
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              6
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              -
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              1
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              2
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              3
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              +
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              0
-            </button>
-            <button className="bg-gray-600 rounded-full p-4 hover:bg-amber-500">
-              .
-            </button>
-            <button className="bg-gray-600 rounded-full align-middle p-4 hover:bg-amber-500">
+
+            {/*Numbers and operator buttons*/}
+
+            {[7, 8, 9, "*", 4, 5, 6, "-", 1, 2, 3, "+", 0, ".", "%"].map(
+              (item, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleClick(item.toString())}
+                  className="bg-gray-600 rounded-full p-4 hover:bg-amber-500"
+                >
+                  {item}
+                </button>
+              )
+            )}
+
+            {/*Delete Button*/}
+            <button
+              onClick={deleteLast}
+              className="bg-gray-600 rounded-full align-middle p-4 hover:bg-amber-500"
+            >
               <Delete />
             </button>
-            <button className="bg-blue-600 rounded-full p-1 hover:bg-amber-500">
+
+            {/*Equal*/}
+            <button
+              onClick={calculate}
+              className="bg-blue-600 rounded-full p-1 hover:bg-amber-500"
+            >
               =
             </button>
           </div>

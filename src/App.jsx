@@ -4,7 +4,7 @@ import Calculator from "./Components/Calculator";
 const App = () => {
   return (
     <div
-      className="bg-gradient-to-l
+      className="bg-linear-to-r
 from-[#38bdf8]
 via-[#fb7185]
 to-[#84cc16] py-4 min-h-screen"
